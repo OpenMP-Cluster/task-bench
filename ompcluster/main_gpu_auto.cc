@@ -307,9 +307,20 @@ int main(int argc, char ** argv)
 
           // Attach the workload parameter to the next OpenMP target task.
           // DMDAS consumes these pending features when that task is created.
+          // Compute work scales with iterations at fixed launch geometry.
+          // Memory work scales with iterations times the buffer size.
+          // Express memory work in KiB-passes for numerical conditioning.
+          const double work =
+              is_compute
+                  ? static_cast<double>(effective_iter)
+                  : static_cast<double>(effective_iter) *
+                        (static_cast<double>(
+                             graph.output_bytes_per_task) / 1024.0);
+
           __kmpc_dmdas_add_next_task_perf_feature(
-              KMP_DMDAS_FEATURE_ITERATIONS,
-              static_cast<double>(effective_iter));
+              is_compute ? KMP_DMDAS_FEATURE_ITERATIONS
+                         : KMP_DMDAS_FEATURE_USER,
+              work);
 
           __kmpc_dmdas_add_next_task_perf_feature(
               KMP_DMDAS_FEATURE_DATA_BYTES,
