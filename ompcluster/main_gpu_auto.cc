@@ -311,6 +311,10 @@ int main(int argc, char ** argv)
               KMP_DMDAS_FEATURE_ITERATIONS,
               static_cast<double>(effective_iter));
 
+          __kmpc_dmdas_add_next_task_perf_feature(
+              KMP_DMDAS_FEATURE_DATA_BYTES,
+              static_cast<double>(graph.output_bytes_per_task));
+
           // Optional diagnostic for heterogeneous workload assignment.
           // Enabled only when OMPCLUSTER_TASKBENCH_HET_DEBUG is set.
           if (std::getenv("OMPCLUSTER_TASKBENCH_HET_DEBUG")) {
