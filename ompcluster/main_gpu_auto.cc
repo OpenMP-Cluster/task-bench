@@ -835,6 +835,9 @@ int main(int argc, char ** argv)
   }
     __kmpc_end_record_task(nullptr,0,0,0);
 
+    // Ensure equivalent iteration boundaries with and without TDG.
+    #pragma omp taskwait
+
   double end_loop = omp_get_wtime();
   double elapsed_loop = end_loop - start_loop;
   printf("Loop %d : Elapsed time : %f\n",loop, elapsed_loop);
